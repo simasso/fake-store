@@ -15,3 +15,13 @@ export const fetchProducts = async () => {
 
   return data;
 };
+
+export const fetchProductsForCategory = async (category) => {
+  const res = await fetch(
+    "https://fakestoreapi.com/products/category/" + category
+  );
+  if (!res.ok) throw new Error(`${res.status}. Something went wrong!`);
+  const data = await res.json();
+
+  return data;
+};
